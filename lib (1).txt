@@ -647,9 +647,6 @@ for _, class in ipairs(classes) do
 				obj.LineHeight = pixel_lineheight
 			end
 		end
-		if class == "UICorner" then
-			obj.CornerRadius = UDim.new(0, 0)
-		end
 		obj.Parent = parent
 		return obj
 	end
@@ -663,7 +660,7 @@ local function roundbg(parent, radius, color, native)
 		parent.BackgroundTransparency = rowalpha
 		parent.BorderSizePixel = 0
 		local corner = parent:FindFirstChildOfClass("UICorner") or instance.uicorner(parent)
-		corner.CornerRadius = UDim.new(0, 0)
+		corner.CornerRadius = UDim.new(0, radius)
 		return setmetatable({}, {
 			__index = function(_, key)
 				if key == "ImageColor3" then
@@ -691,7 +688,7 @@ local function roundbg(parent, radius, color, native)
 	bg.Image = sliceimage
 	bg.ScaleType = Enum.ScaleType.Slice
 	bg.SliceCenter = Rect.new(100, 100, 100, 100)
-	bg.SliceScale = 0.001 -- sudut kotak
+	bg.SliceScale = radius / 100
 	bg.ImageColor3 = color
 	bg.Size = UDim2.new(1, 0, 1, 0)
 	bg.ZIndex = 0
@@ -1753,7 +1750,7 @@ local function buildnotify(cfg, top)
 	notifyframereal.BorderSizePixel = 0
 	notifyframereal.Position = UDim2.new(0, 400, 0, 0)
 	notifyframereal.Size = UDim2.new(1, 0, 1, 0)
-	instance.uicorner(notifyframereal).CornerRadius = UDim.new(0, 0)
+	instance.uicorner(notifyframereal).CornerRadius = UDim.new(0, 8)
 	local notifystroke = instance.uistroke(notifyframereal)
 	notifystroke.Color = theme.Stroke
 	notifystroke.Thickness = 1
@@ -1916,7 +1913,7 @@ function chloex_v2:Prompt(promptconfig)
 		notifyframereal.BorderSizePixel = 0
 		notifyframereal.Position = UDim2.new(0, 400, 0, 0)
 		notifyframereal.Size = UDim2.new(1, 0, 1, 0)
-		instance.uicorner(notifyframereal).CornerRadius = UDim.new(0, 0)
+		instance.uicorner(notifyframereal).CornerRadius = UDim.new(0, 8)
 		local stroke = instance.uistroke(notifyframereal)
 		stroke.Color = theme.Stroke
 		stroke.Thickness = 1
@@ -1926,13 +1923,13 @@ function chloex_v2:Prompt(promptconfig)
 		avatarframe.BorderSizePixel = 0
 		avatarframe.Position = UDim2.new(0, 12, 0, 12)
 		avatarframe.Size = UDim2.new(0, 34, 0, 34)
-		instance.uicorner(avatarframe).CornerRadius = UDim.new(0, 0)
+		instance.uicorner(avatarframe).CornerRadius = UDim.new(1, 0)
 		if avatar then
 			local pic = instance.imagelabel(avatarframe)
 			pic.BackgroundTransparency = 1
 			pic.Size = UDim2.new(1, 0, 1, 0)
 			pic.Image = "rbxthumb://type=AvatarHeadShot&id=" .. tostring(avatar) .. "&w=60&h=60"
-			instance.uicorner(pic).CornerRadius = UDim.new(0, 0)
+			instance.uicorner(pic).CornerRadius = UDim.new(1, 0)
 		else
 			local mark = instance.textlabel(avatarframe)
 			mark.BackgroundTransparency = 1
@@ -1980,7 +1977,7 @@ function chloex_v2:Prompt(promptconfig)
 			btn.TextSize = ts(12)
 			btn.TextTruncate = Enum.TextTruncate.AtEnd
 			btn.AutoButtonColor = true
-			instance.uicorner(btn).CornerRadius = UDim.new(0, 0)
+			instance.uicorner(btn).CornerRadius = UDim.new(0, 6)
 			return btn
 		end
 		local half = math.floor((320 - 56 - 12 - 6) / 2)
@@ -1994,7 +1991,7 @@ function chloex_v2:Prompt(promptconfig)
 		bar.AnchorPoint = Vector2.new(0, 1)
 		bar.Position = UDim2.new(0, 0, 1, 0)
 		bar.Size = UDim2.new(1, 0, 0, 2)
-		instance.uicorner(bar).CornerRadius = UDim.new(0, 0)
+		instance.uicorner(bar).CornerRadius = UDim.new(0, 2)
 		function promptfunc:Close()
 			if closed then
 				return
@@ -2072,7 +2069,7 @@ function chloex_v2:MakeOverlay(overlayconfig)
 	overlayframe.AutomaticSize = Enum.AutomaticSize.Y
 	uiscaleattach(overlayframe)
 	local uicorner = instance.uicorner(overlayframe)
-	uicorner.CornerRadius = UDim.new(0, 0)
+	uicorner.CornerRadius = UDim.new(0, 6)
 	local contentlabel = instance.textlabel(overlayframe)
 	contentlabel.FontFace = font_bold
 	contentlabel.Text = overlayconfig.Content
@@ -2305,7 +2302,7 @@ function chloex_v2:Window(guiconfig)
 		rowalpha = element_alpha
 		main = instance.frame(dropshadow)
 		main.BackgroundColor3 = theme.Backdrop
-		main.BackgroundTransparency = 0
+		main.BackgroundTransparency = 0.15
 	end
 	local mainstroke = instance.uistroke(main)
 	mainstroke.Color = theme.Stroke
@@ -2317,7 +2314,7 @@ function chloex_v2:Window(guiconfig)
 	main.Position = UDim2.new(0.5, 0, 0.5, 0)
 	main.Size = UDim2.new(1, -47, 1, -47)
 	local uicorner = instance.uicorner(main)
-	uicorner.CornerRadius = UDim.new(0, 0)
+	uicorner.CornerRadius = UDim.new(0, 5)
 	local top = instance.frame(main)
 	top.Name = "Top"
 	top.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
@@ -2353,7 +2350,7 @@ function chloex_v2:Window(guiconfig)
 	textlabel1.BorderSizePixel = 0
 	textlabel1.Size = UDim2.new(0, 0, 1, 0)
 	textlabel1.Position = UDim2.new(0, 10, 0, 0)
-	local headerreserve = (ismobile and 110 or 150) + 122 + 12
+	local headerreserve = (ismobile and 110 or 150) + 94 + 12
 	local headerchips = { rows = {} }
 	headerchips.holder = instance.frame(top)
 	headerchips.holder.Name = "HeaderChips"
@@ -2408,7 +2405,7 @@ function chloex_v2:Window(guiconfig)
 		chip.BackgroundColor3 = theme.Pill
 		chip.BackgroundTransparency = element_alpha
 		chip.BorderSizePixel = 0
-		instance.uicorner(chip).CornerRadius = UDim.new(0, 0)
+		instance.uicorner(chip).CornerRadius = UDim.new(0, 5)
 		local chipstroke = instance.uistroke(chip)
 		chipstroke.Color = theme.Stroke
 		chipstroke.Transparency = 0.3
@@ -2463,7 +2460,7 @@ function chloex_v2:Window(guiconfig)
 		bar.Rotation = angle
 		bar.ZIndex = 5
 		bar.Size = UDim2.new(0, 13, 0, 2)
-		instance.uicorner(bar).CornerRadius = UDim.new(0, 0)
+		instance.uicorner(bar).CornerRadius = UDim.new(1, 0)
 		closebars[#closebars + 1] = bar
 	end
 	local function paintclose(color)
@@ -2550,7 +2547,7 @@ function chloex_v2:Window(guiconfig)
 	local searchbox = instance.textbox(top)
 	searchbox.Name = "SearchBox"
 	searchbox.AnchorPoint = Vector2.new(1, 0.5)
-	searchbox.Position = UDim2.new(1, -122, 0.5, 0)
+	searchbox.Position = UDim2.new(1, -94, 0.5, 0)
 	searchbox.Size = UDim2.new(0, ismobile and 110 or 150, 0, 24)
 	searchbox.BackgroundColor3 = theme.Pill
 	searchbox.BackgroundTransparency = element_alpha
@@ -2565,7 +2562,7 @@ function chloex_v2:Window(guiconfig)
 	searchbox.ClearTextOnFocus = false
 	searchbox.ClipsDescendants = true
 	searchbox.TextTruncate = Enum.TextTruncate.AtEnd
-	instance.uicorner(searchbox).CornerRadius = UDim.new(0, 0)
+	instance.uicorner(searchbox).CornerRadius = UDim.new(0, 5)
 	local searchstroke = instance.uistroke(searchbox)
 	searchstroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	searchstroke.Color = theme.Stroke
@@ -2581,15 +2578,85 @@ function chloex_v2:Window(guiconfig)
 	searchicon.BackgroundTransparency = 1
 	searchicon.ImageColor3 = theme.Dim
 	applyicon(searchicon, "search", 48)
+	local layerstab = instance.frame(main)
+	layerstab.Name = "LayersTab"
+	layerstab.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	layerstab.BackgroundTransparency = 1
+	layerstab.BorderColor3 = Color3.fromRGB(0, 0, 0)
+	layerstab.BorderSizePixel = 0
+	layerstab.Position = UDim2.new(0, 3, 0, 50)
+	layerstab.Size = UDim2.new(0, tabwidth, 1, -93)
+	local uicorner2 = instance.uicorner(layerstab)
+	uicorner2.CornerRadius = UDim.new(0, 2)
+	local decideframe = instance.frame(main)
+	decideframe.Name = "DecideFrame"
+	decideframe.AnchorPoint = Vector2.new(0.5, 0)
+	decideframe.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	decideframe.BackgroundTransparency = 0.85
+	decideframe.BorderColor3 = Color3.fromRGB(0, 0, 0)
+	decideframe.BorderSizePixel = 0
+	decideframe.Position = UDim2.new(0.5, 0, 0, 38)
+	decideframe.Size = UDim2.new(1, 0, 0, 1)
+	local decidesaparator = instance.frame(layerstab)
+	decidesaparator.Name = "DecideSaparator"
+	decidesaparator.AnchorPoint = Vector2.new(1, 0)
+	decidesaparator.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	decidesaparator.BackgroundTransparency = 0.85
+	decidesaparator.BorderColor3 = Color3.fromRGB(0, 0, 0)
+	decidesaparator.BorderSizePixel = 0
+	decidesaparator.Position = UDim2.new(1, 3, 0, -11)
+	decidesaparator.Size = UDim2.new(0, 1, 1, 17)
+	decidesaparator.Rotation = 0
+	if bgasset then
+		local pagescrim = instance.frame(main)
+		pagescrim.Name = "PageScrim"
+		pagescrim.BackgroundColor3 = theme.Backdrop
+		pagescrim.BackgroundTransparency = 0.4
+		pagescrim.BorderSizePixel = 0
+		pagescrim.Position = UDim2.new(0, tabwidth + 9, 0, 44)
+		pagescrim.Size = UDim2.new(1, -(tabwidth + 12), 1, -84)
+		instance.uicorner(pagescrim).CornerRadius = UDim.new(0, 6)
+	end
+	local layers = instance.frame(main)
+	layers.Name = "Layers"
+	layers.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	layers.BackgroundTransparency = 1
+	layers.BorderColor3 = Color3.fromRGB(0, 0, 0)
+	layers.BorderSizePixel = 0
+	layers.Position = UDim2.new(0, tabwidth + 13, 0, 40)
+	layers.Size = UDim2.new(1, -(tabwidth + 20), 1, -83)
+	local uicorner6 = instance.uicorner(layers)
+	uicorner6.CornerRadius = UDim.new(0, 2)
+	local layersreal = instance.frame(layers)
+	layersreal.Name = "LayersReal"
+	layersreal.AnchorPoint = Vector2.new(0, 1)
+	layersreal.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	layersreal.BackgroundTransparency = 1
+	layersreal.BorderColor3 = Color3.fromRGB(0, 0, 0)
+	layersreal.BorderSizePixel = 0
+	layersreal.ClipsDescendants = true
+	layersreal.Position = UDim2.new(0, 0, 1, 0)
+	layersreal.Size = UDim2.new(1, 0, 1, 0)
+	local layersfolder = instance.folder(layersreal)
+	layersfolder.Name = "LayersFolder"
+	local layerspagelayout = instance.uipagelayout(layersfolder)
+	layerspagelayout.Name = "LayersPageLayout"
+	layerspagelayout.SortOrder = Enum.SortOrder.LayoutOrder
+	layerspagelayout.TweenTime = 0
+	layerspagelayout.EasingDirection = Enum.EasingDirection.InOut
+	layerspagelayout.EasingStyle = Enum.EasingStyle.Quad
+	layerspagelayout.GamepadInputEnabled = false
+	layerspagelayout.ScrollWheelInputEnabled = false
+	layerspagelayout.TouchInputEnabled = false
+	layersreal.Size = UDim2.new(1, 0, 1, -28) -- ruang untuk tombol bahasa
 	do
-		local langbtn = instance.textbutton(top)
+		local langbtn = instance.textbutton(layers)
 		langbtn.Name = "Language"
 		langbtn.Text = ""
 		langbtn.AnchorPoint = Vector2.new(1, 0.5)
-		langbtn.Position = UDim2.new(1, -94, 0.5, 0)
-		langbtn.Size = UDim2.new(0, 25, 0, 25)
+		langbtn.Position = UDim2.new(1, -4, 0, 14)
+		langbtn.Size = UDim2.new(0, 22, 0, 22)
 		langbtn.BackgroundTransparency = 1
-		langbtn.ZIndex = 5
 		local globe = instance.imagelabel(langbtn)
 		globe.AnchorPoint = Vector2.new(0.5, 0.5)
 		globe.Position = UDim2.new(0.5, 0, 0.5, 0)
@@ -2612,9 +2679,10 @@ function chloex_v2:Window(guiconfig)
 		menu.Active = true
 		menu.ZIndex = 100
 		menu.AnchorPoint = Vector2.new(1, 0)
-		menu.Position = UDim2.new(1, -8, 0, 40)
+		menu.Position = UDim2.new(1, -11, 0, 68)
 		menu.Size = UDim2.new(0, cols * cellw + (cols + 1) * gap, 0, rows * cellh + (rows + 1) * gap)
 		menu.BackgroundColor3 = theme.Card
+		menu.BackgroundTransparency = 0.1
 		menu.BorderSizePixel = 0
 		instance.uistroke(menu).Color = theme.Stroke
 		local layout = instance.uigridlayout(menu)
@@ -2681,76 +2749,6 @@ function chloex_v2:Window(guiconfig)
 			menu.Visible = not menu.Visible
 		end)
 	end
-	local layerstab = instance.frame(main)
-	layerstab.Name = "LayersTab"
-	layerstab.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-	layerstab.BackgroundTransparency = 1
-	layerstab.BorderColor3 = Color3.fromRGB(0, 0, 0)
-	layerstab.BorderSizePixel = 0
-	layerstab.Position = UDim2.new(0, 3, 0, 50)
-	layerstab.Size = UDim2.new(0, tabwidth, 1, -93)
-	local uicorner2 = instance.uicorner(layerstab)
-	uicorner2.CornerRadius = UDim.new(0, 0)
-	local decideframe = instance.frame(main)
-	decideframe.Name = "DecideFrame"
-	decideframe.AnchorPoint = Vector2.new(0.5, 0)
-	decideframe.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-	decideframe.BackgroundTransparency = 0.85
-	decideframe.BorderColor3 = Color3.fromRGB(0, 0, 0)
-	decideframe.BorderSizePixel = 0
-	decideframe.Position = UDim2.new(0.5, 0, 0, 38)
-	decideframe.Size = UDim2.new(1, 0, 0, 1)
-	local decidesaparator = instance.frame(layerstab)
-	decidesaparator.Name = "DecideSaparator"
-	decidesaparator.AnchorPoint = Vector2.new(1, 0)
-	decidesaparator.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-	decidesaparator.BackgroundTransparency = 0.85
-	decidesaparator.BorderColor3 = Color3.fromRGB(0, 0, 0)
-	decidesaparator.BorderSizePixel = 0
-	decidesaparator.Position = UDim2.new(1, 3, 0, -11)
-	decidesaparator.Size = UDim2.new(0, 1, 1, 17)
-	decidesaparator.Rotation = 0
-	if bgasset then
-		local pagescrim = instance.frame(main)
-		pagescrim.Name = "PageScrim"
-		pagescrim.BackgroundColor3 = theme.Backdrop
-		pagescrim.BackgroundTransparency = 0.4
-		pagescrim.BorderSizePixel = 0
-		pagescrim.Position = UDim2.new(0, tabwidth + 9, 0, 44)
-		pagescrim.Size = UDim2.new(1, -(tabwidth + 12), 1, -84)
-		instance.uicorner(pagescrim).CornerRadius = UDim.new(0, 0)
-	end
-	local layers = instance.frame(main)
-	layers.Name = "Layers"
-	layers.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-	layers.BackgroundTransparency = 1
-	layers.BorderColor3 = Color3.fromRGB(0, 0, 0)
-	layers.BorderSizePixel = 0
-	layers.Position = UDim2.new(0, tabwidth + 13, 0, 40)
-	layers.Size = UDim2.new(1, -(tabwidth + 20), 1, -83)
-	local uicorner6 = instance.uicorner(layers)
-	uicorner6.CornerRadius = UDim.new(0, 0)
-	local layersreal = instance.frame(layers)
-	layersreal.Name = "LayersReal"
-	layersreal.AnchorPoint = Vector2.new(0, 1)
-	layersreal.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-	layersreal.BackgroundTransparency = 1
-	layersreal.BorderColor3 = Color3.fromRGB(0, 0, 0)
-	layersreal.BorderSizePixel = 0
-	layersreal.ClipsDescendants = true
-	layersreal.Position = UDim2.new(0, 0, 1, 0)
-	layersreal.Size = UDim2.new(1, 0, 1, 0)
-	local layersfolder = instance.folder(layersreal)
-	layersfolder.Name = "LayersFolder"
-	local layerspagelayout = instance.uipagelayout(layersfolder)
-	layerspagelayout.Name = "LayersPageLayout"
-	layerspagelayout.SortOrder = Enum.SortOrder.LayoutOrder
-	layerspagelayout.TweenTime = 0
-	layerspagelayout.EasingDirection = Enum.EasingDirection.InOut
-	layerspagelayout.EasingStyle = Enum.EasingStyle.Quad
-	layerspagelayout.GamepadInputEnabled = false
-	layerspagelayout.ScrollWheelInputEnabled = false
-	layerspagelayout.TouchInputEnabled = false
 	local scrolltab = instance.scrollingframe(layerstab)
 	scrolltab.Name = "ScrollTab"
 	scrolltab.CanvasSize = UDim2.new(0, 0, 0, 0)
@@ -2789,7 +2787,7 @@ function chloex_v2:Window(guiconfig)
 	userfooter.Position = UDim2.new(0, 0, 1, 0)
 	userfooter.Size = UDim2.new(1, 0, 0, 36)
 	local uic = instance.uicorner(userfooter)
-	uic.CornerRadius = UDim.new(0, 0)
+	uic.CornerRadius = UDim.new(0, 4)
 	local headshot = instance.imagelabel(userfooter)
 	headshot.Name = "Headshot"
 	headshot.BackgroundColor3 = theme.Element
@@ -2798,7 +2796,7 @@ function chloex_v2:Window(guiconfig)
 	headshot.Position = UDim2.new(0, 10, 0.2, -3)
 	local hscorner = instance.uicorner(headshot)
 	hscorner.Name = "HS_Corner"
-	hscorner.CornerRadius = UDim.new(0, 0)
+	hscorner.CornerRadius = UDim.new(1, 0)
 	local username = instance.textlabel(userfooter)
 	username.Name = "Username"
 	username.BackgroundTransparency = 1
@@ -2845,7 +2843,7 @@ function chloex_v2:Window(guiconfig)
 		pill.BorderSizePixel = 0
 		pill.AutomaticSize = Enum.AutomaticSize.X
 		pill.Size = UDim2.new(0, 0, 0, 22)
-		instance.uicorner(pill).CornerRadius = UDim.new(0, 0)
+		instance.uicorner(pill).CornerRadius = UDim.new(0, 5)
 		if pillconfig.Button then
 			local pillstroke = instance.uistroke(pill)
 			pillstroke.Name = "PillStroke"
@@ -3301,7 +3299,7 @@ function chloex_v2:Window(guiconfig)
 		dialog.BorderSizePixel = 0
 		dialog.ZIndex = 51
 		local uicorner3 = instance.uicorner(dialog)
-		uicorner3.CornerRadius = UDim.new(0, 0)
+		uicorner3.CornerRadius = UDim.new(0, 8)
 		local dialogstroke = instance.uistroke(dialog)
 		dialogstroke.Color = theme.Stroke
 		dialogstroke.Thickness = 1
@@ -3340,7 +3338,7 @@ function chloex_v2:Window(guiconfig)
 		yes.TextTransparency = 0.3
 		yes.ZIndex = 52
 		local yescorner = instance.uicorner(yes)
-		yescorner.CornerRadius = UDim.new(0, 0)
+		yescorner.CornerRadius = UDim.new(0, 6)
 		local cancel = instance.textbutton(dialog)
 		cancel.Name = "Cancel"
 		cancel.Size = UDim2.new(0.45, -10, 0, 35)
@@ -3355,7 +3353,7 @@ function chloex_v2:Window(guiconfig)
 		cancel.TextTransparency = 0.3
 		cancel.ZIndex = 52
 		local cancelcorner = instance.uicorner(cancel)
-		cancelcorner.CornerRadius = UDim.new(0, 0)
+		cancelcorner.CornerRadius = UDim.new(0, 6)
 		yes.MouseButton1Click:Connect(function()
 			guifunc:DestroyGui()
 		end)
@@ -3451,7 +3449,7 @@ function chloex_v2:Window(guiconfig)
 		end
 		mainbutton.ScaleType = Enum.ScaleType.Crop
 		local uicorner = instance.uicorner(mainbutton)
-		uicorner.CornerRadius = UDim.new(0, 0)
+		uicorner.CornerRadius = UDim.new(0, 6)
 		local logofallback = instance.imagelabel(mainbutton)
 		logofallback.Name = "LogoFallback"
 		logofallback.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -3614,7 +3612,7 @@ function chloex_v2:Window(guiconfig)
 		tcircle.BorderSizePixel = 0
 		tcircle.Position = UDim2.new(0, 2, 0, 2)
 		tcircle.Size = UDim2.new(0, 15, 0, 15)
-		instance.uicorner(tcircle).CornerRadius = UDim.new(0, 0)
+		instance.uicorner(tcircle).CornerRadius = UDim.new(0, 15)
 		templates.Toggle = t
 	end
 	do
@@ -3663,13 +3661,13 @@ function chloex_v2:Window(guiconfig)
 		sbar.Position = UDim2.new(0, 10, 0, 39)
 		sbar.Size = UDim2.new(1, -20, 0, 5)
 		sbar.Active = true
-		instance.uicorner(sbar).CornerRadius = UDim.new(0, 0)
+		instance.uicorner(sbar).CornerRadius = UDim.new(1, 0)
 		local sfill = instance.frame(sbar)
 		sfill.Name = "SliderFill"
 		sfill.BackgroundColor3 = guiconfig.Color
 		sfill.BorderSizePixel = 0
 		sfill.Size = UDim2.new(0, 0, 1, 0)
-		instance.uicorner(sfill).CornerRadius = UDim.new(0, 0)
+		instance.uicorner(sfill).CornerRadius = UDim.new(1, 0)
 		local scircle = instance.frame(sbar)
 		scircle.Name = "SliderCircle"
 		scircle.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -3678,7 +3676,7 @@ function chloex_v2:Window(guiconfig)
 		scircle.Size = UDim2.new(0, 12, 0, 12)
 		scircle.Active = true
 		scircle.ZIndex = 4
-		instance.uicorner(scircle).CornerRadius = UDim.new(0, 0)
+		instance.uicorner(scircle).CornerRadius = UDim.new(1, 0)
 		local scirclestroke = instance.uistroke(scircle)
 		scirclestroke.Color = Color3.fromRGB(255, 255, 255)
 		scirclestroke.Transparency = 0.45
@@ -3692,7 +3690,7 @@ function chloex_v2:Window(guiconfig)
 		sbubble.Size = UDim2.new(0, 48, 0, 22)
 		sbubble.Visible = false
 		sbubble.ZIndex = 20
-		instance.uicorner(sbubble).CornerRadius = UDim.new(0, 0)
+		instance.uicorner(sbubble).CornerRadius = UDim.new(0, 5)
 		local sbubbletext = instance.textlabel(sbubble)
 		sbubbletext.Name = "BubbleText"
 		sbubbletext.BackgroundTransparency = 1
@@ -3764,7 +3762,7 @@ function chloex_v2:Window(guiconfig)
 		glow.Visible = false
 		local glowcorner = instance.uicorner(glow)
 		if maincorner then
-			glowcorner.CornerRadius = UDim.new(0, 0)
+			glowcorner.CornerRadius = maincorner.CornerRadius
 		end
 		local glowstroke = instance.uistroke(glow)
 		glowstroke.Color = glowcolor
@@ -3939,7 +3937,7 @@ function chloex_v2:Window(guiconfig)
 	dropdownselect.Size = UDim2.new(0, 200, 1, -16)
 	dropdownselect.ClipsDescendants = true
 	local uicorner36 = instance.uicorner(dropdownselect)
-	uicorner36.CornerRadius = UDim.new(0, 0)
+	uicorner36.CornerRadius = UDim.new(0, 3)
 	local uistroke14 = instance.uistroke(dropdownselect)
 	uistroke14.Color = theme.Stroke
 	uistroke14.Thickness = 2.5
@@ -4380,7 +4378,7 @@ function chloex_v2:Window(guiconfig)
 		chip.TextTruncate = Enum.TextTruncate.AtEnd
 		chip.Text = "None"
 		chip.ZIndex = 12
-		instance.uicorner(chip).CornerRadius = UDim.new(0, 0)
+		instance.uicorner(chip).CornerRadius = UDim.new(0, 4)
 		local chippad = instance.uipadding(chip)
 		chippad.PaddingLeft = UDim.new(0, 4)
 		chippad.PaddingRight = UDim.new(0, 4)
@@ -4625,7 +4623,7 @@ function chloex_v2:Window(guiconfig)
 			lockborder.Position = UDim2.new(0.5, 0, 0.5, 0)
 			lockborder.Size = UDim2.new(1, -2, 1, -2)
 			lockborder.ZIndex = 1
-			instance.uicorner(lockborder).CornerRadius = UDim.new(0, 0)
+			instance.uicorner(lockborder).CornerRadius = UDim.new(0, 3)
 			local lockstroke = instance.uistroke(lockborder)
 			lockstroke.Name = "LockStroke"
 			lockstroke.Color = Color3.fromRGB(255, 255, 255)
@@ -4655,7 +4653,7 @@ function chloex_v2:Window(guiconfig)
 			pill.BackgroundTransparency = element_alpha
 			pill.BorderSizePixel = 0
 			pill.ZIndex = 12
-			instance.uicorner(pill).CornerRadius = UDim.new(0, 0)
+			instance.uicorner(pill).CornerRadius = UDim.new(0, 4)
 			local pillstroke = instance.uistroke(pill)
 			pillstroke.Color = Color3.fromRGB(255, 255, 255)
 			pillstroke.Thickness = 1
@@ -4903,7 +4901,7 @@ function chloex_v2:Window(guiconfig)
 		end
 		root.Position = startpos
 		local windowcorner = main:FindFirstChildOfClass("UICorner")
-		instance.uicorner(root).CornerRadius = UDim.new(0, 0)
+		instance.uicorner(root).CornerRadius = windowcorner and windowcorner.CornerRadius or UDim.new(0, 8)
 		local rootstroke = instance.uistroke(root)
 		rootstroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 		rootstroke.Color = theme.Stroke
@@ -4936,7 +4934,7 @@ function chloex_v2:Window(guiconfig)
 			track.BorderSizePixel = 0
 			track.Size = UDim2.new(0, 38, 0, 20)
 			track.ZIndex = 2
-			instance.uicorner(track).CornerRadius = UDim.new(0, 0)
+			instance.uicorner(track).CornerRadius = UDim.new(0, 6)
 			trackstroke = instance.uistroke(track)
 			trackstroke.Color = Color3.fromRGB(255, 255, 255)
 			trackstroke.Thickness = 1
@@ -5439,7 +5437,7 @@ function chloex_v2:Window(guiconfig)
 		badge.BorderSizePixel = 0
 		badge.Visible = false
 		badge.ZIndex = 3
-		instance.uicorner(badge).CornerRadius = UDim.new(0, 0)
+		instance.uicorner(badge).CornerRadius = UDim.new(0, 5)
 		local badgepad = instance.uipadding(badge)
 		badgepad.PaddingLeft = UDim.new(0, compactsidebar and 3 or 5)
 		badgepad.PaddingRight = UDim.new(0, compactsidebar and 3 or 5)
@@ -5474,7 +5472,7 @@ function chloex_v2:Window(guiconfig)
 			chooseframe.BorderSizePixel = 0
 			chooseframe.Position = UDim2.new(0, 1, 0, 7)
 			chooseframe.Size = UDim2.new(0, 3, 0, 14)
-			instance.uicorner(chooseframe).CornerRadius = UDim.new(0, 0)
+			instance.uicorner(chooseframe).CornerRadius = UDim.new(1, 0)
 		end
 		local function selecttab()
 			if layerspagelayout.CurrentPage == scrollayers then
@@ -5572,7 +5570,7 @@ function chloex_v2:Window(guiconfig)
 			sectionreal.Size = UDim2.new(1, 1, 0, 30)
 			sectionreal.Visible = not noheader
 			local uicorner = instance.uicorner(sectionreal)
-			uicorner.CornerRadius = UDim.new(0, 0)
+			uicorner.CornerRadius = UDim.new(0, 4)
 			local sectionbutton = instance.textbutton(sectionreal)
 			sectionbutton.FontFace = font_medium
 			sectionbutton.Text = ""
@@ -5625,7 +5623,7 @@ function chloex_v2:Window(guiconfig)
 			sectionadd.Position = UDim2.new(0.5, 0, 0, headerheight)
 			sectionadd.Size = UDim2.new(1, 0, 0, 0)
 			local uicorner8 = instance.uicorner(sectionadd)
-			uicorner8.CornerRadius = UDim.new(0, 0)
+			uicorner8.CornerRadius = UDim.new(0, 2)
 			local uilistlayout2 = instance.uilistlayout(sectionadd)
 			uilistlayout2.Padding = UDim.new(0, 3)
 			uilistlayout2.SortOrder = Enum.SortOrder.LayoutOrder
@@ -5909,7 +5907,7 @@ function chloex_v2:Window(guiconfig)
 				panel.LayoutOrder = countitem
 				panel.ClipsDescendants = true
 				panel.ZIndex = 1
-				instance.uicorner(panel).CornerRadius = UDim.new(0, 0)
+				instance.uicorner(panel).CornerRadius = UDim.new(0, tonumber(panelconfig.CornerRadius) or 10)
 				local lastwidth_v2 = -1
 				local resizequeued = false
 				local function updatepanelsize()
@@ -6002,7 +6000,7 @@ function chloex_v2:Window(guiconfig)
 					stroke.Thickness = 1
 					stroke.Transparency = 0.55
 					stroke.Color = theme.Stroke
-					instance.uicorner(card).CornerRadius = UDim.new(0, 0)
+					instance.uicorner(card).CornerRadius = UDim.new(0, 6)
 					local glow = instance.frame(card)
 					glow.Name = "Glow"
 					glow.BorderSizePixel = 0
@@ -6489,7 +6487,7 @@ function chloex_v2:Window(guiconfig)
 					badge.BorderSizePixel = 0
 					badge.Position = UDim2.new(0, 8, 0.5, 0)
 					badge.Size = UDim2.new(0, 22, 0, 22)
-					instance.uicorner(badge).CornerRadius = UDim.new(0, 0)
+					instance.uicorner(badge).CornerRadius = UDim.new(0, 5)
 					local ranktext = instance.textlabel(badge)
 					ranktext.BackgroundTransparency = 1
 					ranktext.FontFace = font_bold
@@ -7134,7 +7132,7 @@ function chloex_v2:Window(guiconfig)
 					keybtn.TextColor3 = theme.Dim
 					keybtn.TextTruncate = Enum.TextTruncate.AtEnd
 					keybtn.Text = "None"
-					instance.uicorner(keybtn).CornerRadius = UDim.new(0, 0)
+					instance.uicorner(keybtn).CornerRadius = UDim.new(0, 4)
 					local keypadding = instance.uipadding(keybtn)
 					keypadding.PaddingLeft = UDim.new(0, 6)
 					keypadding.PaddingRight = UDim.new(0, 6)
@@ -7710,7 +7708,7 @@ function chloex_v2:Window(guiconfig)
 				inputtextbox.Size = UDim2.new(1, -20, 0, 24)
 				inputtextbox.ClipsDescendants = true
 				inputtextbox.TextTruncate = Enum.TextTruncate.AtEnd
-				instance.uicorner(inputtextbox).CornerRadius = UDim.new(0, 0)
+				instance.uicorner(inputtextbox).CornerRadius = UDim.new(0, 4)
 				local inputfocus = instance.uistroke(inputtextbox)
 				inputfocus.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 				inputfocus.Color = guiconfig.Color
@@ -7898,7 +7896,7 @@ function chloex_v2:Window(guiconfig)
 				swatch.BackgroundTransparency = 0
 				swatch.BackgroundColor3 = colorfunc.Value
 				swatch.BorderSizePixel = 0
-				instance.uicorner(swatch).CornerRadius = UDim.new(0, 0)
+				instance.uicorner(swatch).CornerRadius = UDim.new(0, 4)
 				local swatchstroke = instance.uistroke(swatch)
 				swatchstroke.Color = theme.Stroke
 				swatchstroke.Thickness = 1
@@ -7967,7 +7965,7 @@ function chloex_v2:Window(guiconfig)
 					overlay.Size = UDim2.new(1, 0, 1, 0)
 					overlay.ZIndex = 60
 					pcall(function()
-						instance.uicorner(overlay).CornerRadius = UDim.new(0, 0)
+						instance.uicorner(overlay).CornerRadius = UDim.new(0, 8)
 					end)
 					local overlayclose = instance.textbutton(overlay)
 					overlayclose.Text = ""
@@ -7983,7 +7981,7 @@ function chloex_v2:Window(guiconfig)
 					dialog.BackgroundTransparency = element_alpha
 					dialog.BorderSizePixel = 0
 					dialog.ZIndex = 61
-					instance.uicorner(dialog).CornerRadius = UDim.new(0, 0)
+					instance.uicorner(dialog).CornerRadius = UDim.new(0, 8)
 					local dstroke = instance.uistroke(dialog)
 					dstroke.Color = theme.Stroke
 					dstroke.Thickness = 1
@@ -8016,14 +8014,14 @@ function chloex_v2:Window(guiconfig)
 					svbox.Position = UDim2.new(0, 12, 0, 30)
 					svbox.Size = UDim2.new(0, 196, 0, 100)
 					svbox.ZIndex = 62
-					instance.uicorner(svbox).CornerRadius = UDim.new(0, 0)
+					instance.uicorner(svbox).CornerRadius = UDim.new(0, 6)
 					local white = instance.frame(svbox)
 					white.BackgroundTransparency = 0
 					white.BackgroundColor3 = Color3.new(1, 1, 1)
 					white.BorderSizePixel = 0
 					white.Size = UDim2.new(1, 0, 1, 0)
 					white.ZIndex = 62
-					instance.uicorner(white).CornerRadius = UDim.new(0, 0)
+					instance.uicorner(white).CornerRadius = UDim.new(0, 6)
 					local wg = instance.uigradient(white)
 					wg.Transparency = NumberSequence.new({
 						NumberSequenceKeypoint.new(0, 0),
@@ -8035,7 +8033,7 @@ function chloex_v2:Window(guiconfig)
 					black.BorderSizePixel = 0
 					black.Size = UDim2.new(1, 0, 1, 0)
 					black.ZIndex = 62
-					instance.uicorner(black).CornerRadius = UDim.new(0, 0)
+					instance.uicorner(black).CornerRadius = UDim.new(0, 6)
 					local bg = instance.uigradient(black)
 					bg.Rotation = 90
 					bg.Transparency = NumberSequence.new({
@@ -8049,7 +8047,7 @@ function chloex_v2:Window(guiconfig)
 					svcursor.BorderSizePixel = 0
 					svcursor.Size = UDim2.new(0, 12, 0, 12)
 					svcursor.ZIndex = 63
-					instance.uicorner(svcursor).CornerRadius = UDim.new(0, 0)
+					instance.uicorner(svcursor).CornerRadius = UDim.new(1, 0)
 					local svcs = instance.uistroke(svcursor)
 					svcs.Color = guiconfig.Color
 					svcs.Thickness = 2
@@ -8065,7 +8063,7 @@ function chloex_v2:Window(guiconfig)
 					hueslider.Position = UDim2.new(0, 220, 0, 30)
 					hueslider.Size = UDim2.new(0, 18, 0, 100)
 					hueslider.ZIndex = 62
-					instance.uicorner(hueslider).CornerRadius = UDim.new(0, 0)
+					instance.uicorner(hueslider).CornerRadius = UDim.new(0, 9)
 					local hg = instance.uigradient(hueslider)
 					hg.Rotation = 90
 					hg.Color = ColorSequence.new({
@@ -8084,7 +8082,7 @@ function chloex_v2:Window(guiconfig)
 					huecursor.BorderSizePixel = 0
 					huecursor.Size = UDim2.new(0, 24, 0, 8)
 					huecursor.ZIndex = 63
-					instance.uicorner(huecursor).CornerRadius = UDim.new(0, 0)
+					instance.uicorner(huecursor).CornerRadius = UDim.new(1, 0)
 					local hcs = instance.uistroke(huecursor)
 					hcs.Color = Color3.fromRGB(16, 16, 16)
 					hcs.Thickness = 2
@@ -8101,7 +8099,7 @@ function chloex_v2:Window(guiconfig)
 						field.Position = UDim2.new(0, x, 0, y)
 						field.Size = UDim2.new(0, w, 0, 24)
 						field.ZIndex = 62
-						instance.uicorner(field).CornerRadius = UDim.new(0, 0)
+						instance.uicorner(field).CornerRadius = UDim.new(0, 4)
 						local box = instance.textbox(field)
 						box.FontFace = font_medium
 						box.Text = ""
@@ -8132,7 +8130,7 @@ function chloex_v2:Window(guiconfig)
 					preview.Position = UDim2.new(0, 12, 0, 138)
 					preview.Size = UDim2.new(0, 24, 0, 24)
 					preview.ZIndex = 62
-					instance.uicorner(preview).CornerRadius = UDim.new(0, 0)
+					instance.uicorner(preview).CornerRadius = UDim.new(0, 4)
 					local pstroke = instance.uistroke(preview)
 					pstroke.Color = theme.Stroke
 					pstroke.Thickness = 1
@@ -8155,7 +8153,7 @@ function chloex_v2:Window(guiconfig)
 						btn.BackgroundTransparency = primary and 0 or element_alpha
 						btn.BackgroundColor3 = normal
 						btn.BorderSizePixel = 0
-						instance.uicorner(btn).CornerRadius = UDim.new(0, 0)
+						instance.uicorner(btn).CornerRadius = UDim.new(0, 4)
 						btn.MouseEnter:Connect(function()
 							btn.BackgroundColor3 = hover
 						end)
@@ -8359,7 +8357,7 @@ function chloex_v2:Window(guiconfig)
 				keybtn.TextColor3 = theme.Dim
 				keybtn.TextTruncate = Enum.TextTruncate.AtEnd
 				keybtn.Text = "None"
-				instance.uicorner(keybtn).CornerRadius = UDim.new(0, 0)
+				instance.uicorner(keybtn).CornerRadius = UDim.new(0, 4)
 				local keypadding = instance.uipadding(keybtn)
 				keypadding.PaddingLeft = UDim.new(0, 8)
 				keypadding.PaddingRight = UDim.new(0, 8)
@@ -8765,7 +8763,7 @@ function chloex_v2:Window(guiconfig)
 				searchbox.Size = UDim2.new(1, 0, 0, 26)
 				searchbox.Position = UDim2.new(0, 0, 0, 0)
 				searchbox.ClearTextOnFocus = false
-				instance.uicorner(searchbox).CornerRadius = UDim.new(0, 0)
+				instance.uicorner(searchbox).CornerRadius = UDim.new(0, 4)
 				local searchpad = instance.uipadding(searchbox)
 				searchpad.PaddingLeft = UDim.new(0, 8)
 				searchpad.PaddingRight = UDim.new(0, 8)
@@ -8908,7 +8906,7 @@ function chloex_v2:Window(guiconfig)
 						icon.Position = UDim2.new(0, 8, 0.5, -14)
 						icon.Size = UDim2.new(0, 28, 0, 28)
 						icon.ScaleType = Enum.ScaleType.Fit
-						instance.uicorner(icon).CornerRadius = UDim.new(0, 0)
+						instance.uicorner(icon).CornerRadius = UDim.new(0, 5)
 					end
 					if useadvanced and entry.desc then
 						local optiondesc = instance.textlabel(optionframe)
@@ -9089,7 +9087,7 @@ function chloex_v2:Window(guiconfig)
 					ColorSequenceKeypoint.new(0.5, guiconfig.Color),
 					ColorSequenceKeypoint.new(1, Color3.fromRGB(18, 18, 18)),
 				})
-				instance.uicorner(divider).CornerRadius = UDim.new(0, 0)
+				instance.uicorner(divider).CornerRadius = UDim.new(0, 2)
 				countitem = countitem + 1
 				return divider
 			end
@@ -9105,7 +9103,7 @@ function chloex_v2:Window(guiconfig)
 				background.BackgroundColor3 = theme.Row
 				background.BackgroundTransparency = 0.45
 				background.BorderSizePixel = 0
-				instance.uicorner(background).CornerRadius = UDim.new(0, 0)
+				instance.uicorner(background).CornerRadius = UDim.new(0, 6)
 				local label = instance.textlabel(subsection)
 				label.AnchorPoint = Vector2.new(0, 0.5)
 				label.Position = UDim2.new(0, 10, 0.5, 0)
@@ -9181,7 +9179,7 @@ function chloex_v2:Window(guiconfig)
 				panel.BackgroundColor3 = c_panel
 				panel.BackgroundTransparency = 0
 				panel.ClipsDescendants = true
-				instance.uicorner(panel).CornerRadius = UDim.new(0, 0)
+				instance.uicorner(panel).CornerRadius = UDim.new(0, 14)
 				local panelstroke = instance.uistroke(panel)
 				panelstroke.Color = Color3.fromRGB(41, 41, 41)
 				panelstroke.Thickness = 1
@@ -9220,7 +9218,7 @@ function chloex_v2:Window(guiconfig)
 				header.BackgroundTransparency = 0
 				header.BorderSizePixel = 0
 				header.Size = UDim2.new(1, 0, 0, head_h)
-				instance.uicorner(header).CornerRadius = UDim.new(0, 0)
+				instance.uicorner(header).CornerRadius = UDim.new(0, 14)
 				local headfill = instance.frame(header)
 				headfill.BackgroundColor3 = c_bar
 				headfill.BorderSizePixel = 0
@@ -9239,7 +9237,7 @@ function chloex_v2:Window(guiconfig)
 				badge.AnchorPoint = Vector2.new(0, 0.5)
 				badge.Position = UDim2.new(0, 12, 0.5, 0)
 				badge.Size = UDim2.new(0, 30, 0, 30)
-				instance.uicorner(badge).CornerRadius = UDim.new(0, 0)
+				instance.uicorner(badge).CornerRadius = UDim.new(0, 10)
 				local badgeicon = instance.imagelabel(badge)
 				badgeicon.BackgroundTransparency = 1
 				badgeicon.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -9261,7 +9259,7 @@ function chloex_v2:Window(guiconfig)
 				statusdot.BorderSizePixel = 0
 				statusdot.Position = UDim2.new(0, 53, 0, 26)
 				statusdot.Size = UDim2.new(0, 7, 0, 7)
-				instance.uicorner(statusdot).CornerRadius = UDim.new(0, 0)
+				instance.uicorner(statusdot).CornerRadius = UDim.new(1, 0)
 				local headstatus = instance.textlabel(header)
 				headstatus.BackgroundTransparency = 1
 				headstatus.FontFace = cf_v2
@@ -9283,7 +9281,7 @@ function chloex_v2:Window(guiconfig)
 				buildtag.Position = UDim2.new(1, -12, 0.5, 0)
 				buildtag.AutomaticSize = Enum.AutomaticSize.X
 				buildtag.Size = UDim2.new(0, 0, 0, 20)
-				instance.uicorner(buildtag).CornerRadius = UDim.new(0, 0)
+				instance.uicorner(buildtag).CornerRadius = UDim.new(1, 0)
 				local buildpad = instance.uipadding(buildtag)
 				buildpad.PaddingLeft = UDim.new(0, 9)
 				buildpad.PaddingRight = UDim.new(0, 9)
@@ -9341,7 +9339,7 @@ function chloex_v2:Window(guiconfig)
 				noticechip.Position = UDim2.new(0.5, 0, 0.5, 0)
 				noticechip.AutomaticSize = Enum.AutomaticSize.X
 				noticechip.Size = UDim2.new(0, 0, 0, 22)
-				instance.uicorner(noticechip).CornerRadius = UDim.new(0, 0)
+				instance.uicorner(noticechip).CornerRadius = UDim.new(1, 0)
 				local noticepad = instance.uipadding(noticechip)
 				noticepad.PaddingLeft = UDim.new(0, 10)
 				noticepad.PaddingRight = UDim.new(0, 10)
@@ -9362,7 +9360,7 @@ function chloex_v2:Window(guiconfig)
 				inputbar.AnchorPoint = Vector2.new(0, 1)
 				inputbar.Position = UDim2.new(0, 0, 1, 0)
 				inputbar.Size = UDim2.new(1, 0, 0, input_h)
-				instance.uicorner(inputbar).CornerRadius = UDim.new(0, 0)
+				instance.uicorner(inputbar).CornerRadius = UDim.new(0, 14)
 				local inputfill = instance.frame(inputbar)
 				inputfill.BackgroundColor3 = c_bar
 				inputfill.BorderSizePixel = 0
@@ -9387,7 +9385,7 @@ function chloex_v2:Window(guiconfig)
 				box.AnchorPoint = Vector2.new(0, 0.5)
 				box.Position = UDim2.new(0, 54, 0.5, 0)
 				box.Size = UDim2.new(1, -102, 0, 34)
-				instance.uicorner(box).CornerRadius = UDim.new(0, 0)
+				instance.uicorner(box).CornerRadius = UDim.new(1, 0)
 				local boxpad = instance.uipadding(box)
 				boxpad.PaddingLeft = UDim.new(0, 16)
 				boxpad.PaddingRight = UDim.new(0, 16)
@@ -9411,7 +9409,7 @@ function chloex_v2:Window(guiconfig)
 				sendbtn.BackgroundColor3 = Color3.fromRGB(41, 41, 41)
 				sendbtn.BackgroundTransparency = 0
 				sendbtn.BorderSizePixel = 0
-				instance.uicorner(sendbtn).CornerRadius = UDim.new(0, 0)
+				instance.uicorner(sendbtn).CornerRadius = UDim.new(1, 0)
 				local sendicon = instance.imagelabel(sendbtn)
 				sendicon.BackgroundTransparency = 1
 				sendicon.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -9618,7 +9616,7 @@ function chloex_v2:Window(guiconfig)
 						av.BackgroundTransparency = 0
 						av.BorderSizePixel = 0
 						av.Image = "rbxthumb://type=AvatarHeadShot&id=" .. uid .. "&w=150&h=150"
-						instance.uicorner(av).CornerRadius = UDim.new(0, 0)
+						instance.uicorner(av).CornerRadius = UDim.new(1, 0)
 						local avstroke = instance.uistroke(av)
 						avstroke.Color = mine and theme.Accent or namecolor(uid)
 						avstroke.Transparency = mine and 0.35 or 0.45
@@ -9642,7 +9640,7 @@ function chloex_v2:Window(guiconfig)
 					bubble.Text = ""
 					bubble.TextSize = 1
 					bubble.AutoButtonColor = false
-					instance.uicorner(bubble).CornerRadius = UDim.new(0, 0)
+					instance.uicorner(bubble).CornerRadius = UDim.new(0, 16)
 					local bgrad = instance.uigradient(bubble)
 					bgrad.Rotation = 90
 					bgrad.Color = mine
@@ -9685,7 +9683,7 @@ function chloex_v2:Window(guiconfig)
 						q.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
 						q.BackgroundTransparency = mine and 0.82 or 0.4
 						q.BorderSizePixel = 0
-						instance.uicorner(q).CornerRadius = UDim.new(0, 0)
+						instance.uicorner(q).CornerRadius = UDim.new(0, 10)
 						local qp = instance.uipadding(q)
 						qp.PaddingLeft = UDim.new(0, 9)
 						qp.PaddingRight = UDim.new(0, 9)
@@ -9749,7 +9747,7 @@ function chloex_v2:Window(guiconfig)
 						imp.TextSize = 12
 						imp.TextColor3 = Color3.fromRGB(243, 243, 243)
 						imp.Text = t_v2("c_import") .. cfgname
-						instance.uicorner(imp).CornerRadius = UDim.new(0, 0)
+						instance.uicorner(imp).CornerRadius = UDim.new(0, 8)
 						local imppad = instance.uipadding(imp)
 						imppad.PaddingLeft = UDim.new(0, 10)
 						imppad.PaddingRight = UDim.new(0, 10)
@@ -9793,7 +9791,7 @@ function chloex_v2:Window(guiconfig)
 						b.Size = UDim2.new(0, 30, 0, 30)
 						b.BackgroundColor3 = c_other
 						b.BorderSizePixel = 0
-						instance.uicorner(b).CornerRadius = UDim.new(0, 0)
+						instance.uicorner(b).CornerRadius = UDim.new(1, 0)
 						local ic = instance.imagelabel(b)
 						ic.BackgroundTransparency = 1
 						ic.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -10024,7 +10022,7 @@ function chloex_v2:Window(guiconfig)
 					plusbtn.Size = UDim2.new(0, 34, 0, 34)
 					plusbtn.BackgroundColor3 = Color3.fromRGB(41, 41, 41)
 					plusbtn.BorderSizePixel = 0
-					instance.uicorner(plusbtn).CornerRadius = UDim.new(0, 0)
+					instance.uicorner(plusbtn).CornerRadius = UDim.new(1, 0)
 					local plusicon = instance.imagelabel(plusbtn)
 					plusicon.BackgroundTransparency = 1
 					plusicon.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -10042,7 +10040,7 @@ function chloex_v2:Window(guiconfig)
 					menu.Size = UDim2.new(0, 210, 0, 0)
 					menu.BackgroundColor3 = Color3.fromRGB(23, 23, 23)
 					menu.BorderSizePixel = 0
-					instance.uicorner(menu).CornerRadius = UDim.new(0, 0)
+					instance.uicorner(menu).CornerRadius = UDim.new(0, 12)
 					local menustroke = instance.uistroke(menu)
 					menustroke.Color = Color3.fromRGB(65, 65, 65)
 					menustroke.Transparency = 0.4
@@ -10064,7 +10062,7 @@ function chloex_v2:Window(guiconfig)
 					sharebtn.Size = UDim2.new(1, 0, 0, 34)
 					sharebtn.BackgroundColor3 = c_other
 					sharebtn.BorderSizePixel = 0
-					instance.uicorner(sharebtn).CornerRadius = UDim.new(0, 0)
+					instance.uicorner(sharebtn).CornerRadius = UDim.new(0, 8)
 					local shareicon = instance.imagelabel(sharebtn)
 					shareicon.BackgroundTransparency = 1
 					shareicon.AnchorPoint = Vector2.new(0, 0.5)
@@ -10196,7 +10194,7 @@ function chloex_v2:Window(guiconfig)
 							item.Size = UDim2.new(1, -6, 0, row_h)
 							item.BackgroundColor3 = Color3.fromRGB(31, 31, 31)
 							item.BorderSizePixel = 0
-							instance.uicorner(item).CornerRadius = UDim.new(0, 0)
+							instance.uicorner(item).CornerRadius = UDim.new(0, 8)
 							local itemtext = instance.textlabel(item)
 							itemtext.BackgroundTransparency = 1
 							itemtext.FontFace = cf_v2
