@@ -392,11 +392,11 @@ local function executorname()
 	end
 	return name
 end
-if getgenv().ChloeX_Running then
-	if getgenv().ChloeX_ReopenPrompt then
+if getgenv().zzzzzz_Running then
+	if getgenv().zzzzzz_ReopenPrompt then
 		return
 	end
-	getgenv().ChloeX_ReopenPrompt = true
+	getgenv().zzzzzz_ReopenPrompt = true
 	local bind = Instance.new("BindableFunction")
 	local result = nil
 	bind.OnInvoke = function(answer)
@@ -404,8 +404,8 @@ if getgenv().ChloeX_Running then
 	end
 	pcall(function()
 		sv.sg:SetCore("SendNotification", {
-			Title = "shawhub Already Opened",
-			Text = "Destroy and Re-Open shawhub?",
+			Title = "ShawHub Already Opened",
+			Text = "Destroy and Re-Open ShawHub?",
 			Icon = "rbxassetid://132663199300550",
 			Duration = 10,
 			Button1 = "Re-Open",
@@ -422,13 +422,13 @@ if getgenv().ChloeX_Running then
 		task.wait()
 	until result ~= nil
 	bind:Destroy()
-	getgenv().ChloeX_ReopenPrompt = nil
+	getgenv().zzzzzz_ReopenPrompt = nil
 	if not result then
 		return
 	end
-	if getgenv().ChloeX_Instance then
+	if getgenv().zzzzzz_Instance then
 		pcall(function()
-			getgenv().ChloeX_Instance:DestroyGui()
+			getgenv().zzzzzz_Instance:DestroyGui()
 		end)
 	else
 		for _, name in ipairs({
@@ -444,12 +444,12 @@ if getgenv().ChloeX_Running then
 				old:Destroy()
 			end
 		end
-		getgenv().ChloeX_Running = nil
-		getgenv().ChloeX_ReopenPrompt = nil
-		getgenv().ChloeX_Instance = nil
+		getgenv().zzzzzz_Running = nil
+		getgenv().zzzzzz_ReopenPrompt = nil
+		getgenv().zzzzzz_Instance = nil
 	end
 end
-getgenv().ChloeX_Running = true
+getgenv().zzzzzz_Running = true
 local allconnections = {}
 local resizedebouncetable = {}
 local heartbeatcallbacks = {}
@@ -1195,7 +1195,7 @@ function config:reset()
 end
 function config:export()
 	local payload = safeencode({
-		Hub = "shawhub",
+		Hub = "ShawHub",
 		Game = self.gamemeta,
 		PlaceId = game.PlaceId,
 		Version = self.version,
@@ -1548,7 +1548,7 @@ function makedraggable(topbar, object)
 		"makedraggable.render"
 	)
 end
-local chloex_v2 = {}
+local zzzzzz_v2 = {}
 -- ===== Teks antarmuka library (multi bahasa) =====
 local libstr = {
 	en = { search = "Search", results = "Search Results", noresults = "No features found." },
@@ -1639,7 +1639,7 @@ local function applylanguage(code)
 	end
 	return liblang
 end
-function chloex_v2:SetLanguage(code)
+function zzzzzz_v2:SetLanguage(code)
 	if userpicked then
 		return liblang
 	end
@@ -1674,13 +1674,13 @@ task.spawn(function()
 		picklanguage(country_lang[region] or "en")
 	end
 end)
-function chloex_v2:OnLanguageChanged(fn)
+function zzzzzz_v2:OnLanguageChanged(fn)
 	onliblang(fn)
 end
-function chloex_v2:GetLanguage()
+function zzzzzz_v2:GetLanguage()
 	return liblang
 end
-function chloex_v2:Text(key)
+function zzzzzz_v2:Text(key)
 	return t_v2(key)
 end
 local function notifyholder(top)
@@ -1847,9 +1847,9 @@ local function buildnotify(cfg, top)
 		:Play()
 	return handle
 end
-function chloex_v2:MakeNotify(notifyconfig)
+function zzzzzz_v2:MakeNotify(notifyconfig)
 	notifyconfig = notifyconfig or {}
-	notifyconfig.Title = tostring(notifyconfig.Title or "shawhub")
+	notifyconfig.Title = tostring(notifyconfig.Title or "ShawHub")
 	notifyconfig.Description = tostring(notifyconfig.Description or "Notification")
 	notifyconfig.Content = tostring(notifyconfig.Content or "Content")
 	notifyconfig.Color = notifyconfig.Color or theme.Accent
@@ -1861,28 +1861,28 @@ function chloex_v2:MakeNotify(notifyconfig)
 	end)
 	return handle
 end
-function chloex(msg, delay, color, title, desc)
-	return chloex_v2:MakeNotify({
-		Title = title or "shawhub",
+function zzzzzz(msg, delay, color, title, desc)
+	return zzzzzz_v2:MakeNotify({
+		Title = title or "ShawHub",
 		Description = desc or "Notification",
 		Content = msg or "Content",
 		Color = color or theme.Accent,
 		Delay = delay or 4,
 	})
 end
-function chloex_v2:Notify(notifyconfig)
+function zzzzzz_v2:Notify(notifyconfig)
 	notifyconfig = notifyconfig or {}
-	return chloex_v2:MakeNotify({
-		Title = notifyconfig.Title or notifyconfig[1] or "shawhub",
+	return zzzzzz_v2:MakeNotify({
+		Title = notifyconfig.Title or notifyconfig[1] or "ShawHub",
 		Description = notifyconfig.Description or notifyconfig.Desc or "Notification",
 		Content = notifyconfig.Content or notifyconfig.Text or notifyconfig[2] or "",
 		Color = notifyconfig.Color or theme.Accent,
 		Delay = tonumber(notifyconfig.Duration or notifyconfig.Delay or notifyconfig.Time or notifyconfig[3]) or 4,
 	})
 end
-function chloex_v2:Prompt(promptconfig)
+function zzzzzz_v2:Prompt(promptconfig)
 	promptconfig = promptconfig or {}
-	local title = tostring(promptconfig.Title or "shawhub")
+	local title = tostring(promptconfig.Title or "ShawHub")
 	local content = tostring(promptconfig.Content or "")
 	local duration = math.max(5, tonumber(promptconfig.Duration) or 60)
 	local avatar = promptconfig.Avatar
@@ -2051,7 +2051,7 @@ function chloex_v2:Prompt(promptconfig)
 	end)
 	return promptfunc
 end
-function chloex_v2:MakeOverlay(overlayconfig)
+function zzzzzz_v2:MakeOverlay(overlayconfig)
 	overlayconfig = overlayconfig or {}
 	overlayconfig.Content = overlayconfig.Content or "Status"
 	overlayconfig.Position = typeof(overlayconfig.Position) == "UDim2" and overlayconfig.Position or UDim2.new(0, 20, 0, 20)
@@ -2124,30 +2124,30 @@ function chloex_v2:MakeOverlay(overlayconfig)
 	end
 	return overlayfunc
 end
-chloex_v2.Unloaded = false
-chloex_v2.LockRegistry = {}
+zzzzzz_v2.Unloaded = false
+zzzzzz_v2.LockRegistry = {}
 local function isdonator()
 	return true
 end
 local function istrial()
 	return false
 end
-function chloex_v2:IsDonator()
+function zzzzzz_v2:IsDonator()
 	return true
 end
-function chloex_v2:IsTrial()
+function zzzzzz_v2:IsTrial()
 	return false
 end
-function chloex_v2:SetDonator()
+function zzzzzz_v2:SetDonator()
 	return true
 end
-function chloex_v2:UnlockAllDonatorFeatures()
+function zzzzzz_v2:UnlockAllDonatorFeatures()
 	return true
 end
-function chloex_v2:RelockDonatorFeatures()
+function zzzzzz_v2:RelockDonatorFeatures()
 	return true
 end
-chloex_v2.KeyShortNames = {
+zzzzzz_v2.KeyShortNames = {
 	LeftControl = "LCtrl", RightControl = "RCtrl",
 	LeftShift = "LShift", RightShift = "RShift",
 	LeftAlt = "LAlt", RightAlt = "RAlt",
@@ -2164,7 +2164,7 @@ chloex_v2.KeyShortNames = {
 	Backquote = "`", Minus = "-", Equals = "=", LeftBracket = "[", RightBracket = "]",
 	BackSlash = "\\", Semicolon = ";", Quote = "'", Comma = ",", Period = ".", Slash = "/",
 }
-function chloex_v2:ParseKeyCode(value)
+function zzzzzz_v2:ParseKeyCode(value)
 	if typeof(value) == "EnumItem" then
 		if value.EnumType == Enum.KeyCode then
 			return value
@@ -2190,17 +2190,17 @@ function chloex_v2:ParseKeyCode(value)
 	end
 	return Enum.KeyCode.Unknown
 end
-function chloex_v2:KeyCodeLabel(keycode)
+function zzzzzz_v2:KeyCodeLabel(keycode)
 	if not keycode or keycode == Enum.KeyCode.Unknown then
 		return "None"
 	end
-	return chloex_v2.KeyShortNames[keycode.Name] or keycode.Name
+	return zzzzzz_v2.KeyShortNames[keycode.Name] or keycode.Name
 end
-function chloex_v2:Window(guiconfig)
+function zzzzzz_v2:Window(guiconfig)
 	guiconfig = guiconfig or {}
-	chloex_v2.Unloaded = false
-	guiconfig.Title = guiconfig.Title or "shawhub"
-	guiconfig.Footer = guiconfig.Footer or "shawhub"
+	zzzzzz_v2.Unloaded = false
+	guiconfig.Title = guiconfig.Title or "ShawHub"
+	guiconfig.Footer = guiconfig.Footer or "ShawHub"
 	guiconfig.Color = guiconfig.Color or theme.Accent
 	guiconfig["Tab Width"] = guiconfig["Tab Width"] or 120
 	local compactsidebar = ismobile and guiconfig.CompactSidebar ~= false
@@ -2222,7 +2222,7 @@ function chloex_v2:Window(guiconfig)
 	config.version = guiconfig.Version
 	config:init(guiconfig.Folder)
 	local guifunc = {}
-	getgenv().ChloeX_Instance = guifunc
+	getgenv().zzzzzz_Instance = guifunc
 	local chloeex = instance.screengui(sv.coregui)
 	chloeex.Name = "Chloeex"
 	chloeex.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
@@ -2964,16 +2964,16 @@ function chloex_v2:Window(guiconfig)
 		discordpill.Activated:Connect(function()
 			elevate()
 			if clipboardwrite(discordlink) then
-				chloex_v2:Notify({
-					Title = "shawhub",
+				zzzzzz_v2:Notify({
+					Title = "ShawHub",
 					Description = "Discord",
 					Content = "Discord link copied to clipboard",
 					Duration = 3,
 					Color = theme.Good,
 				})
 			else
-				chloex_v2:Notify({
-					Title = "shawhub",
+				zzzzzz_v2:Notify({
+					Title = "ShawHub",
 					Description = "Discord",
 					Content = "Clipboard not supported: " .. discordlink,
 					Duration = 6,
@@ -3212,7 +3212,7 @@ function chloex_v2:Window(guiconfig)
 		)
 		task.spawn(function()
 			local lp = sv.plrs.LocalPlayer
-			while chloeex.Parent and not chloex_v2.Unloaded do
+			while chloeex.Parent and not zzzzzz_v2.Unloaded do
 				local url = announce_url
 					.. "?u=" .. sv.http:UrlEncode(lp and lp.Name or "")
 					.. "&d=" .. sv.http:UrlEncode(lp and lp.DisplayName or "")
@@ -3276,11 +3276,11 @@ function chloex_v2:Window(guiconfig)
 				end)
 			end
 		end
-		chloex_v2.Unloaded = true
-		chloex_v2.LockRegistry = {}
-		getgenv().ChloeX_Instance = nil
-		getgenv().ChloeX_Running = nil
-		getgenv().ChloeX_ReopenPrompt = nil
+		zzzzzz_v2.Unloaded = true
+		zzzzzz_v2.LockRegistry = {}
+		getgenv().zzzzzz_Instance = nil
+		getgenv().zzzzzz_Running = nil
+		getgenv().zzzzzz_ReopenPrompt = nil
 	end
 	min.Activated:Connect(function()
 		dropshadowholder.Visible = false
@@ -3309,7 +3309,7 @@ function chloex_v2:Window(guiconfig)
 		title.Position = UDim2.new(0, 0, 0, 4)
 		title.BackgroundTransparency = 1
 		title.FontFace = font_bold
-		title.Text = "shawhub Window"
+		title.Text = "ShawHub Window"
 		title.TextSize = ts(22)
 		title.TextColor3 = Color3.fromRGB(255, 255, 255)
 		title.ZIndex = 52
@@ -3368,7 +3368,7 @@ function chloex_v2:Window(guiconfig)
 			configured = guiconfig.ToggleKey
 		end
 		if configured ~= nil then
-			togglekey = chloex_v2:ParseKeyCode(configured)
+			togglekey = zzzzzz_v2:ParseKeyCode(configured)
 		end
 	end
 	trackconnection(
@@ -3393,7 +3393,7 @@ function chloex_v2:Window(guiconfig)
 		if type(self) ~= "table" then
 			value = self
 		end
-		togglekey = chloex_v2:ParseKeyCode(value)
+		togglekey = zzzzzz_v2:ParseKeyCode(value)
 		return togglekey
 	end
 	function guifunc:GetWindowKeybind()
@@ -4359,7 +4359,7 @@ function chloex_v2:Window(guiconfig)
 	local function attachkeybind(row, opts)
 		guifunc.Keybinds = guifunc.Keybinds or { cancel = nil, blockuntil = 0 }
 		local shared = guifunc.Keybinds
-		local kbdefault = chloex_v2:ParseKeyCode(opts.default)
+		local kbdefault = zzzzzz_v2:ParseKeyCode(opts.default)
 		local kbkey = opts.key
 		local listening = false
 		local kbfunc = { Value = kbdefault, DefaultValue = kbdefault }
@@ -4396,7 +4396,7 @@ function chloex_v2:Window(guiconfig)
 				strokecolor = guiconfig.Color
 				stroketransparency = 0
 			else
-				chip.Text = chloex_v2:KeyCodeLabel(kbfunc.Value)
+				chip.Text = zzzzzz_v2:KeyCodeLabel(kbfunc.Value)
 				textcolor = kbfunc.Value ~= Enum.KeyCode.Unknown and theme.Text or theme.Dim
 				strokecolor = Color3.fromRGB(255, 255, 255)
 				stroketransparency = 0.9
@@ -4423,7 +4423,7 @@ function chloex_v2:Window(guiconfig)
 		end
 		local function apply(value, save)
 			elevate()
-			kbfunc.Value = chloex_v2:ParseKeyCode(value)
+			kbfunc.Value = zzzzzz_v2:ParseKeyCode(value)
 			if save and kbkey then
 				config.data[kbkey] = kbfunc.Value == Enum.KeyCode.Unknown and "None" or kbfunc.Value.Name
 				config:queuesave()
@@ -4792,7 +4792,7 @@ function chloex_v2:Window(guiconfig)
 			return container.Parent == nil
 		end
 		lockfunc.DonatorOnly = donatoronly
-		table.insert(chloex_v2.LockRegistry, lockfunc)
+		table.insert(zzzzzz_v2.LockRegistry, lockfunc)
 		if startlocked then
 			lockfunc:Lock(true)
 		end
@@ -7094,7 +7094,7 @@ function chloex_v2:Window(guiconfig)
 					and guiconfig.ToggleKeybinds ~= false
 				local keybtn = nil
 				local keystroke = nil
-				local kbdefault = chloex_v2:ParseKeyCode(toggleconfig.Keybind)
+				local kbdefault = zzzzzz_v2:ParseKeyCode(toggleconfig.Keybind)
 				local kbvalue = kbdefault
 				local kbkey = "ToggleKeybind_" .. configkey:sub(8)
 				local kblistening = false
@@ -7152,7 +7152,7 @@ function chloex_v2:Window(guiconfig)
 							strokecolor = guiconfig.Color
 							stroketransparency = 0
 						else
-							keybtn.Text = chloex_v2:KeyCodeLabel(kbvalue)
+							keybtn.Text = zzzzzz_v2:KeyCodeLabel(kbvalue)
 							textcolor = kbvalue ~= Enum.KeyCode.Unknown and theme.Text or theme.Dim
 							strokecolor = Color3.fromRGB(255, 255, 255)
 							stroketransparency = 0.9
@@ -7189,7 +7189,7 @@ function chloex_v2:Window(guiconfig)
 					end
 					applykb = function(value, save)
 						elevate()
-						kbvalue = chloex_v2:ParseKeyCode(value)
+						kbvalue = zzzzzz_v2:ParseKeyCode(value)
 						kbfunc.Value = kbvalue
 						if save then
 							config.data[kbkey] = kbvalue == Enum.KeyCode.Unknown and "None" or kbvalue.Name
@@ -8308,7 +8308,7 @@ function chloex_v2:Window(guiconfig)
 				keybindconfig.Title = keybindconfig.Title or keybindconfig.Name or "Keybind"
 				keybindconfig.Callback = keybindconfig.Callback or function() end
 				local changedcallback = keybindconfig.Changed or keybindconfig.ChangedCallback or keybindconfig.OnChanged
-				local hubdefault = chloex_v2:ParseKeyCode(keybindconfig.Default)
+				local hubdefault = zzzzzz_v2:ParseKeyCode(keybindconfig.Default)
 				if ismobile then
 					local inert = { Value = hubdefault, DefaultValue = hubdefault }
 					function inert:Set() end
@@ -8326,7 +8326,7 @@ function chloex_v2:Window(guiconfig)
 				local function savedpref()
 					local v = config.data[configkey]
 					if v ~= nil then
-						return chloex_v2:ParseKeyCode(v)
+						return zzzzzz_v2:ParseKeyCode(v)
 					end
 					return hubdefault
 				end
@@ -8422,7 +8422,7 @@ function chloex_v2:Window(guiconfig)
 						strokecolor = guiconfig.Color
 						stroketransparency = 0
 					else
-						keybtn.Text = chloex_v2:KeyCodeLabel(keybindfunc.Value)
+						keybtn.Text = zzzzzz_v2:KeyCodeLabel(keybindfunc.Value)
 						textcolor = keybindfunc.Value ~= Enum.KeyCode.Unknown and theme.Text or theme.Dim
 						strokecolor = Color3.fromRGB(255, 255, 255)
 						stroketransparency = 0.9
@@ -8460,7 +8460,7 @@ function chloex_v2:Window(guiconfig)
 				end
 				local function apply(value, save, fire)
 					elevate()
-					value = chloex_v2:ParseKeyCode(value)
+					value = zzzzzz_v2:ParseKeyCode(value)
 					keybindfunc.Value = value
 					if save then
 						config.data[configkey] = value == Enum.KeyCode.Unknown and "None" or value.Name
@@ -9120,6 +9120,96 @@ function chloex_v2:Window(guiconfig)
 				currentsubsection = tostring(sectiontext)
 				return subsection
 			end
+			-- hash satu arah (SHA-256): okey() tidak bisa dibalik ke key asli walau fungsinya dibaca
+			-- SHA-256 murni Luau (bit32), untuk Roblox executor
+			local function sha256(msg)
+				local mod = 2^32
+				local function band(a, b) return bit32.band(a, b) end
+				local function bor(a, b) return bit32.bor(a, b) end
+				local function bxor3(a, b, c) return bit32.bxor(bit32.bxor(a, b), c) end
+				local function bxor(a, b) return bit32.bxor(a, b) end
+				local function bnot(a) return bit32.bnot(a) end
+				local function rrotate(x, n) return bit32.rrotate(x, n) end
+				local function rshift(x, n) return bit32.rshift(x, n) end
+			
+				local H = {
+					0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
+					0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19,
+				}
+				local K = {
+					0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+					0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+					0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+					0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+					0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+					0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+					0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+					0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2,
+				}
+			
+				local len = #msg
+				local bitlen = len * 8
+				msg = msg .. "\128"
+				while (#msg % 64) ~= 56 do
+					msg = msg .. "\0"
+				end
+				for i = 7, 0, -1 do
+					msg = msg .. string.char(bit32.band(bit32.rshift(bitlen, i * 8), 0xFF))
+				end
+			
+				for chunkStart = 1, #msg, 64 do
+					local w = {}
+					for i = 0, 15 do
+						local o = chunkStart + i * 4
+						local b1, b2, b3, b4 = string.byte(msg, o, o + 3)
+						w[i] = ((b1 * 256 + b2) * 256 + b3) * 256 + b4
+					end
+					for i = 16, 63 do
+						local s0 = bxor3(rrotate(w[i - 15], 7), rrotate(w[i - 15], 18), rshift(w[i - 15], 3))
+						local s1 = bxor3(rrotate(w[i - 2], 17), rrotate(w[i - 2], 19), rshift(w[i - 2], 10))
+						w[i] = (w[i - 16] + s0 + w[i - 7] + s1) % mod
+					end
+			
+					local a, b, c, d, e, f, g, h = H[1], H[2], H[3], H[4], H[5], H[6], H[7], H[8]
+					for i = 0, 63 do
+						local S1 = bxor3(rrotate(e, 6), rrotate(e, 11), rrotate(e, 25))
+						local ch = bxor(band(e, f), band(bnot(e), g))
+						local temp1 = (h + S1 + ch + K[i + 1] + w[i]) % mod
+						local S0 = bxor3(rrotate(a, 2), rrotate(a, 13), rrotate(a, 22))
+						local maj = bxor3(band(a, b), band(a, c), band(b, c))
+						local temp2 = (S0 + maj) % mod
+						h = g
+						g = f
+						f = e
+						e = (d + temp1) % mod
+						d = c
+						c = b
+						b = a
+						a = (temp1 + temp2) % mod
+					end
+			
+					H[1] = (H[1] + a) % mod
+					H[2] = (H[2] + b) % mod
+					H[3] = (H[3] + c) % mod
+					H[4] = (H[4] + d) % mod
+					H[5] = (H[5] + e) % mod
+					H[6] = (H[6] + f) % mod
+					H[7] = (H[7] + g) % mod
+					H[8] = (H[8] + h) % mod
+				end
+			
+				local out = {}
+				for i = 1, 8 do
+					out[i] = string.format("%08x", H[i])
+				end
+				return table.concat(out)
+			end
+
+			local function okey(raw)
+				if raw == "" then return "" end
+				return sha256(raw)
+			end
+
 			function items:AddChatPanel(chatcfg)
 				chatcfg = chatcfg or {}
 				local db = (tostring(chatcfg.URL or ""):gsub("/+$", ""))
@@ -9248,7 +9338,7 @@ function chloex_v2:Window(guiconfig)
 				local headtitle = instance.textlabel(header)
 				headtitle.BackgroundTransparency = 1
 				headtitle.FontFace = cfb
-				headtitle.Text = "shawhub Chat"
+				headtitle.Text = "ShawHub Chat"
 				headtitle.TextSize = 14
 				headtitle.TextColor3 = theme.Text
 				headtitle.TextXAlignment = Enum.TextXAlignment.Left
@@ -9559,18 +9649,18 @@ function chloex_v2:Window(guiconfig)
 						})
 						local c1 = ok1 and type(r1) == "table" and (r1.StatusCode or r1.status_code) or 0
 						if c1 ~= 200 then
-							chloex(string.format(t_v2("c_delfail"), tostring(c1)), 3, theme.Bad)
+							zzzzzz(string.format(t_v2("c_delfail"), tostring(c1)), 3, theme.Bad)
 							return
 						end
 						local ok2, r2 = pcall(httpreq, {
 							Url = db .. "/.json",
 							Method = "PATCH",
 							Headers = hdr,
-							Body = '{"chat/' .. id .. '":null,"owners/' .. id .. '":null,"keys/' .. id .. '":null,"delreq/' .. id .. '":null}',
+							Body = '{"m/' .. id .. '":null,"w/' .. id .. '":null,"k/' .. id .. '":null,"d/' .. id .. '":null}',
 						})
 						local c2 = ok2 and type(r2) == "table" and (r2.StatusCode or r2.status_code) or 0
 						if c2 ~= 200 then
-							chloex(string.format(t_v2("c_delfail"), tostring(c2)), 3, theme.Bad)
+							zzzzzz(string.format(t_v2("c_delfail"), tostring(c2)), 3, theme.Bad)
 							return
 						end
 						tokens[id] = nil
@@ -9580,7 +9670,7 @@ function chloex_v2:Window(guiconfig)
 							row:Destroy()
 							rowsbyid[id] = nil
 						end
-						chloex(t_v2("c_deleted"), 2, theme.Good)
+						zzzzzz(t_v2("c_deleted"), 2, theme.Good)
 					end)
 				end
 				local function addmessage(id, m)
@@ -9761,9 +9851,9 @@ function chloex_v2:Window(guiconfig)
 								return config:importshared(cfgname, m.cd)
 							end)
 							if ok and final then
-								chloex(string.format(t_v2("c_saved"), tostring(final)), 3, theme.Good)
+								zzzzzz(string.format(t_v2("c_saved"), tostring(final)), 3, theme.Good)
 							else
-								chloex(t_v2("c_invalid"), 3, theme.Bad)
+								zzzzzz(t_v2("c_invalid"), 3, theme.Bad)
 							end
 							task.delay(1, function()
 								importing = false
@@ -9855,7 +9945,7 @@ function chloex_v2:Window(guiconfig)
 				local pollcount = 0
 				local function syncdeleted()
 					local ok, body = pcall(function()
-						return game:HttpGet(db .. "/chat.json?shallow=true", true)
+						return game:HttpGet(db .. "/p_m.json?shallow=true", true)
 					end)
 					if not ok or type(body) ~= "string" then
 						return
@@ -9888,7 +9978,7 @@ function chloex_v2:Window(guiconfig)
 						clearui()
 					end
 					local from = math.max(lastts, daystartms)
-					local url = db .. "/chat.json?orderBy=%22ts%22&startAt=" .. string.format("%d", from)
+					local url = db .. "/p_m.json?orderBy=%22ts%22&startAt=" .. string.format("%d", from)
 					if initial then
 						url = url .. "&limitToLast=100"
 					end
@@ -9951,7 +10041,7 @@ function chloex_v2:Window(guiconfig)
 				local lastsend = 0
 				local function send()
 					if not configured then
-						chloex(t_v2(nokey and "c_nokey" or "c_nofirebase"), 3, theme.Bad)
+						zzzzzz(t_v2(nokey and "c_nokey" or "c_nofirebase"), 3, theme.Bad)
 						return
 					end
 					local text = box.Text:match("^%s*(.-)%s*$") or ""
@@ -9959,7 +10049,7 @@ function chloex_v2:Window(guiconfig)
 						return
 					end
 					if os.clock() - lastsend < 1.5 then
-						chloex(t_v2("c_wait"), 2, theme.Bad)
+						zzzzzz(t_v2("c_wait"), 2, theme.Bad)
 						return
 					end
 					local len = utf8.len(text)
@@ -9967,7 +10057,7 @@ function chloex_v2:Window(guiconfig)
 						text = text:sub(1, utf8.offset(text, 201) - 1)
 					end
 					if not httpreq then
-						chloex(t_v2("c_noreq"), 3, theme.Bad)
+						zzzzzz(t_v2("c_noreq"), 3, theme.Bad)
 						return
 					end
 					lastsend = os.clock()
@@ -9990,9 +10080,9 @@ function chloex_v2:Window(guiconfig)
 							entry.ru = sentreply.uid
 						end
 						local payload = sv.http:JSONEncode({
-							["chat/" .. id] = entry,
-							["owners/" .. id] = token,
-							["keys/" .. id] = tostring(chatcfg.Key or ""),
+							["m/" .. id] = entry,
+							["w/" .. id] = token,
+							["k/" .. id] = okey(tostring(chatcfg.Key or "")),
 						})
 						local ok, res = pcall(httpreq, {
 							Url = db .. "/.json",
@@ -10003,7 +10093,7 @@ function chloex_v2:Window(guiconfig)
 						local code = ok and type(res) == "table" and (res.StatusCode or res.status_code) or 0
 						if code ~= 200 then
 							box.Text = text
-							chloex(string.format(t_v2("c_sendfail"), tostring(code)), 3, theme.Bad)
+							zzzzzz(string.format(t_v2("c_sendfail"), tostring(code)), 3, theme.Bad)
 							return
 						end
 						tokens[id] = token
@@ -10115,20 +10205,20 @@ function chloex_v2:Window(guiconfig)
 					end
 					local function sendconfig(name)
 						if not configured then
-							chloex(t_v2(nokey and "c_nokey" or "c_nofirebase"), 3, theme.Bad)
+							zzzzzz(t_v2(nokey and "c_nokey" or "c_nofirebase"), 3, theme.Bad)
 							return
 						end
 						if not httpreq then
-							chloex(t_v2("c_noreq"), 3, theme.Bad)
+							zzzzzz(t_v2("c_noreq"), 3, theme.Bad)
 							return
 						end
 						if os.clock() - lastsend < 1.5 then
-							chloex(t_v2("c_wait"), 2, theme.Bad)
+							zzzzzz(t_v2("c_wait"), 2, theme.Bad)
 							return
 						end
 						local json = config:readshared(name)
 						if not json then
-							chloex(t_v2("c_cfgread"), 3, theme.Bad)
+							zzzzzz(t_v2("c_cfgread"), 3, theme.Bad)
 							return
 						end
 						closemenu()
@@ -10138,7 +10228,7 @@ function chloex_v2:Window(guiconfig)
 							local id = tostring(os.time()) .. "_" .. g:sub(1, 10)
 							local token = (sv.http:GenerateGUID(false):gsub("[^%w]", ""))
 							local payload = sv.http:JSONEncode({
-								["chat/" .. id] = {
+								["m/" .. id] = {
 									uid = myuid,
 									name = mask(lp and lp.Name),
 									text = "Membagikan config: " .. name,
@@ -10146,8 +10236,8 @@ function chloex_v2:Window(guiconfig)
 									cd = json,
 									ts = { [".sv"] = "timestamp" },
 								},
-								["owners/" .. id] = token,
-								["keys/" .. id] = tostring(chatcfg.Key or ""),
+								["w/" .. id] = token,
+								["k/" .. id] = okey(tostring(chatcfg.Key or "")),
 							})
 							local ok, res = pcall(httpreq, {
 								Url = db .. "/.json",
@@ -10157,12 +10247,12 @@ function chloex_v2:Window(guiconfig)
 							})
 							local code = ok and type(res) == "table" and (res.StatusCode or res.status_code) or 0
 							if code ~= 200 then
-								chloex(string.format(t_v2("c_sharefail"), tostring(code)), 3, theme.Bad)
+								zzzzzz(string.format(t_v2("c_sharefail"), tostring(code)), 3, theme.Bad)
 								return
 							end
 							tokens[id] = token
 							savetokens()
-							chloex(string.format(t_v2("c_shared"), tostring(name)), 3, theme.Good)
+							zzzzzz(string.format(t_v2("c_shared"), tostring(name)), 3, theme.Good)
 							pcall(poll)
 						end)
 					end
@@ -10267,8 +10357,8 @@ function chloex_v2:Window(guiconfig)
 					end
 					local data
 					for _, url in ipairs({
-						db .. "/online.json?orderBy=%22%24value%22&startAt=" .. string.format("%d", cutoff),
-						db .. "/online.json",
+						db .. "/p_p.json?orderBy=%22%24value%22&startAt=" .. string.format("%d", cutoff),
+						db .. "/p_p.json",
 					}) do
 						local ok, body = pcall(function()
 							return game:HttpGet(url, true)
@@ -10300,7 +10390,7 @@ function chloex_v2:Window(guiconfig)
 					if not httpreq then
 						return
 					end
-					local url = db .. "/chat.json?orderBy=%22ts%22&endAt=" .. string.format("%d", daystart() - 1) .. "&limitToFirst=30"
+					local url = db .. "/p_m.json?orderBy=%22ts%22&endAt=" .. string.format("%d", daystart() - 1) .. "&limitToFirst=30"
 					local ok, body = pcall(function()
 						return game:HttpGet(url, true)
 					end)
@@ -10319,7 +10409,7 @@ function chloex_v2:Window(guiconfig)
 								Url = db .. "/.json",
 								Method = "PATCH",
 								Headers = { ["Content-Type"] = "application/json" },
-								Body = '{"chat/' .. id .. '":null,"owners/' .. id .. '":null,"keys/' .. id .. '":null}',
+								Body = '{"m/' .. id .. '":null,"w/' .. id .. '":null,"k/' .. id .. '":null}',
 							})
 						end
 						task.wait(0.15)
@@ -10327,7 +10417,7 @@ function chloex_v2:Window(guiconfig)
 				end
 				if configured then
 					task.spawn(function()
-						while panel.Parent and not chloex_v2.Unloaded do
+						while panel.Parent and not zzzzzz_v2.Unloaded do
 							pcall(poll)
 							task.wait(3)
 						end
@@ -10336,7 +10426,7 @@ function chloex_v2:Window(guiconfig)
 						pcall(cleanup)
 					end)
 					task.spawn(function()
-						while panel.Parent and not chloex_v2.Unloaded do
+						while panel.Parent and not zzzzzz_v2.Unloaded do
 							pcall(countonline)
 							task.wait(30)
 						end
@@ -10412,26 +10502,26 @@ function chloex_v2:Window(guiconfig)
 					Callback = function()
 						local name = sanitizename(currentname)
 						if name == "" then
-							chloex("Enter a config name first", 3, theme.Bad)
+							zzzzzz("Enter a config name first", 3, theme.Bad)
 							return
 						end
 						if config:save(name) then
 							selected = name
 							refreshlist()
-							chloex("Saved '" .. name .. "'", 3, theme.Good)
+							zzzzzz("Saved '" .. name .. "'", 3, theme.Good)
 						else
-							chloex("Failed to save config", 3, theme.Bad)
+							zzzzzz("Failed to save config", 3, theme.Bad)
 						end
 					end,
 					SubCallback = function()
 						if not selected then
-							chloex("Select a config first", 3, theme.Bad)
+							zzzzzz("Select a config first", 3, theme.Bad)
 							return
 						end
 						if config:load(selected) then
-							chloex("Loaded '" .. selected .. "'", 3, theme.Good)
+							zzzzzz("Loaded '" .. selected .. "'", 3, theme.Good)
 						else
-							chloex("Failed to load '" .. selected .. "'", 3, theme.Bad)
+							zzzzzz("Failed to load '" .. selected .. "'", 3, theme.Bad)
 						end
 					end,
 				})
@@ -10440,11 +10530,11 @@ function chloex_v2:Window(guiconfig)
 					SubTitle = "Refresh List",
 					Callback = function()
 						if not selected then
-							chloex("Select a config first", 3, theme.Bad)
+							zzzzzz("Select a config first", 3, theme.Bad)
 							return
 						end
 						if config:delete(selected) then
-							chloex("Deleted '" .. selected .. "'", 3, theme.Good)
+							zzzzzz("Deleted '" .. selected .. "'", 3, theme.Good)
 							selected = nil
 							refreshlist()
 						end
@@ -10467,7 +10557,7 @@ function chloex_v2:Window(guiconfig)
 						if config.autosave then
 							config:persist(true)
 						end
-						chloex(config.autosave and "Auto Save enabled" or "Auto Save disabled", 3, theme.Good)
+						zzzzzz(config.autosave and "Auto Save enabled" or "Auto Save disabled", 3, theme.Good)
 					end,
 				})
 				initautosave = false
@@ -10488,13 +10578,13 @@ function chloex_v2:Window(guiconfig)
 								acctoggle:Set(false, true)
 								initauto = false
 							end
-							chloex("Auto load set to '" .. selected .. "'", 3, theme.Good)
+							zzzzzz("Auto load set to '" .. selected .. "'", 3, theme.Good)
 						elseif value then
 							config:clearautoload()
 							initauto = true
 							autotoggle:Set(false, true)
 							initauto = false
-							chloex("Select a config first", 3, theme.Bad)
+							zzzzzz("Select a config first", 3, theme.Bad)
 						else
 							config:clearautoload()
 						end
@@ -10536,7 +10626,7 @@ function chloex_v2:Window(guiconfig)
 							initauto = true
 							autotoggle:Set(false, true)
 							initauto = false
-							chloex("Per-Account Autoload enabled", 3, theme.Good)
+							zzzzzz("Per-Account Autoload enabled", 3, theme.Good)
 						end
 						updateaccstatus()
 					end,
@@ -10558,11 +10648,11 @@ function chloex_v2:Window(guiconfig)
 					SubTitle = "Clear Binding",
 					Callback = function()
 						if not selectedacc then
-							chloex("Select a config first", 3, theme.Bad)
+							zzzzzz("Select a config first", 3, theme.Bad)
 							return
 						end
 						if config:setaccountautoload(accid, selectedacc) then
-							chloex("Account " .. accid .. " -> '" .. selectedacc .. "'", 3, theme.Good)
+							zzzzzz("Account " .. accid .. " -> '" .. selectedacc .. "'", 3, theme.Good)
 							updateaccstatus()
 						end
 					end,
@@ -10572,7 +10662,7 @@ function chloex_v2:Window(guiconfig)
 							if acclist and acclist.Set then
 								acclist:Set("", true)
 							end
-							chloex("Binding cleared", 3, theme.Good)
+							zzzzzz("Binding cleared", 3, theme.Good)
 							updateaccstatus()
 						end
 					end,
@@ -10588,14 +10678,14 @@ function chloex_v2:Window(guiconfig)
 				})
 				local function doimport(json)
 					if not json or json == "" then
-						chloex("Paste a config string first", 3, theme.Bad)
+						zzzzzz("Paste a config string first", 3, theme.Bad)
 						return
 					end
 					if config:loadexternal(json) then
 						refreshlist()
-						chloex("Config imported", 3, theme.Good)
+						zzzzzz("Config imported", 3, theme.Good)
 					else
-						chloex("Invalid config format", 3, theme.Bad)
+						zzzzzz("Invalid config format", 3, theme.Bad)
 					end
 				end
 				items:AddButton({
@@ -10613,11 +10703,11 @@ function chloex_v2:Window(guiconfig)
 					SubTitle = "Reset To Default",
 					Callback = function()
 						config:export()
-						chloex("Config copied to clipboard", 3, theme.Good)
+						zzzzzz("Config copied to clipboard", 3, theme.Good)
 					end,
 					SubCallback = function()
 						config:reset()
-						chloex("All elements reset to default", 3, theme.Good)
+						zzzzzz("All elements reset to default", 3, theme.Good)
 					end,
 				})
 				task.spawn(function()
@@ -10690,19 +10780,19 @@ function chloex_v2:Window(guiconfig)
 		tabs:AddChatTab()
 	end
 	tabs.Notify = function(self, ...)
-		return chloex_v2:Notify(...)
+		return zzzzzz_v2:Notify(...)
 	end
 	return tabs
 end
-chloex_v2.Elevate = elevate
-function chloex_v2:Elevate()
+zzzzzz_v2.Elevate = elevate
+function zzzzzz_v2:Elevate()
 	elevate()
 end
-function chloex_v2.ApplyIcon(a, b, c, d)
-	if a == chloex_v2 then
+function zzzzzz_v2.ApplyIcon(a, b, c, d)
+	if a == zzzzzz_v2 then
 		a, b, c = b, c, d
 	end
 	return applyicon(a, b, c)
 end
-getgenv().ChloeX = chloex_v2
-return chloex_v2
+getgenv().zzzzzz = zzzzzz_v2
+return zzzzzz_v2
